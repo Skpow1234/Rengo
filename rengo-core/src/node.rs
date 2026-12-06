@@ -81,7 +81,7 @@ pub struct NodeInfo {
     /// Current node role in the cluster
     pub role: NodeRole,
     /// When the node joined the cluster
-    pub joined_at: chrono::DateTime<chrono::Utc>,
+    pub joined_at: jiff::Timestamp,
     /// Node version information
     pub version: String,
     /// Node capabilities
@@ -129,7 +129,7 @@ pub struct NodeHealth {
     /// Detailed health checks
     pub checks: Vec<HealthCheck>,
     /// Last health check timestamp
-    pub last_check: chrono::DateTime<chrono::Utc>,
+    pub last_check: jiff::Timestamp,
 }
 
 /// Health status levels
@@ -168,7 +168,7 @@ pub struct HealthCheck {
     /// Check duration
     pub duration: std::time::Duration,
     /// Check timestamp
-    pub timestamp: chrono::DateTime<chrono::Utc>,
+    pub timestamp: jiff::Timestamp,
 }
 
 impl NodeInfo {
@@ -180,7 +180,7 @@ impl NodeInfo {
             advertised_address: None,
             state: NodeState::Initializing,
             role: NodeRole::Follower,
-            joined_at: chrono::Utc::now(),
+            joined_at: jiff::Timestamp::now(),
             version: env!("CARGO_PKG_VERSION").to_string(),
             capabilities: vec![
                 NodeCapability::SqlQueries,

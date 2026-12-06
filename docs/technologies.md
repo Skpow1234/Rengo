@@ -99,7 +99,7 @@ comfy-table = "7.1"            # Modern table formatting
 
 # Advanced SQL features
 regex = "1.10"                 # Regular expressions for pattern matching
-chrono = { version = "0.4", features = ["serde"] }  # Date/time handling
+jiff = { version = "0.2", features = ["serde"] }  # Date/time handling
 uuid = { version = "1.8", features = ["v4", "serde"] }  # UUID generation and handling
 ```
 

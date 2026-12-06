@@ -43,7 +43,7 @@ pub struct ClusterInfo {
     /// Human-readable cluster name
     pub name: String,
     /// Cluster creation timestamp
-    pub created_at: chrono::DateTime<chrono::Utc>,
+    pub created_at: jiff::Timestamp,
     /// Current cluster version
     pub version: String,
     /// Cluster configuration
@@ -228,7 +228,7 @@ impl ClusterInfo {
         Self {
             id: ClusterId::new(),
             name,
-            created_at: chrono::Utc::now(),
+            created_at: jiff::Timestamp::now(),
             version: env!("CARGO_PKG_VERSION").to_string(),
             config,
             members: HashMap::new(),
